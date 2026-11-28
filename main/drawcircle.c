@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <SDL3/SDL.h>
 
-void draw_circle(SDL_Renderer* renderer, int xc, int yc, int r) {
-    int x = 0;
-    int y = r;
+void draw_circle(SDL_Renderer* renderer, float xc, float yc, int r) {
+    float x = 0;
+    float y = r;
     int P = 1 - r;
 
     while (x <= y) {
@@ -20,11 +20,9 @@ void draw_circle(SDL_Renderer* renderer, int xc, int yc, int r) {
             P += 2*x + 3;
         } else {
             y--;
-            P+=2*x - 2*y + 5;
+            P += 2 * x - 2 * y + 5;
         }
 
         x++;
-        
     }
-    
 }

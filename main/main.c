@@ -6,6 +6,8 @@
 #include <SDL3/SDL_init.h>
 #include <SDL3/SDL_render.h>
 
+#include <math.h>
+
 #include "drawcircle.c"
 #include "structs.c"
 #include "macros.c"
@@ -13,13 +15,29 @@
 static SDL_Window* window = NULL;
 static SDL_Renderer* renderer = NULL;
 
-struct object a = {
-    320, 240, 1000, 0, 0, 0, 0
+double F, dx, dy, d;
+
+object a = {
+    320, 240, 1000, 0, 0, 
 };
 
-struct object b = {
-    450, 240, 250, 0, -.1, 0, 0
+object b = {
+    480, 340, 250, 0, 0,
 };
+
+void atract(object *a, object *b) {
+    dx = fabs(a->x - b->x);
+
+    dy = fabs(a->y - b->y);
+
+    d = sqrt(dx * dx + dy * dy);
+    
+    F = G * ((a->mass * b->mass) / d * d);
+
+    F *= pow(10, 3);
+
+    SDL_Log("F: %.10f, dx: %f, dy: %f, d: %f", F, dx, dy, d);
+}
 
 // Está função inicia toda vez que o programa inicia
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
@@ -50,47 +68,21 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
 
 // Essa função itera sobre cada frame de nosso programa
 SDL_AppResult SDL_AppIterate(void *appstate) {
+    atract(&a, &b);
 
-    double dx = a.x - b.x;
+    b.spy = F;
+    b.spx = F;
 
-    double dy = a.y - b.y;
-
-    double d = SDL_sqrt(SDL_pow(dx, 2) + SDL_pow(dy, 2));
-
-    if (d == 0) {
-        d = 1;
-    }
-
-    double F = G * ((a.mass * b.mass) / SDL_pow(d, 2));
-
-    b.acx = F * SDL_pow(10, 6);
-
-    if (b.x > a.x) {
-        b.spx -= b.acx;
-    } else {
-        b.spx += b.acx;
-    }
-    
-    b.x += b.spx;
-
-    b.acy = F * SDL_pow(10, 6); 
-    b.spy += b.acy;
-
-    if (b.y > a.y) {
-        b.spy -= b.acy;
-    } else {
-        b.spy += b.acy;
-    }    
-
-    b.y += b.spy;
+    b.y -= b.spy;
+    b.x -= b.spx;
 
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, SDL_ALPHA_OPAQUE);
     SDL_RenderClear(renderer);
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
     
-    draw_circle(renderer, (int)a.x, (int)a.y, 10);
+    draw_circle(renderer, (float)a.x, (float)a.y, 10);
 
-    draw_circle(renderer, (int)b.x, (int)b.y, 10);
+    draw_circle(renderer, (float)b.x, (float)b.y, 10);
 
     SDL_RenderPresent(renderer);
 
