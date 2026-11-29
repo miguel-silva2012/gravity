@@ -15,8 +15,6 @@
 static SDL_Window* window = NULL;
 static SDL_Renderer* renderer = NULL;
 
-double F, dx, dy, d;
-
 object a = {
     320, 240, 1000, 0, 0, 
 };
@@ -26,17 +24,27 @@ object b = {
 };
 
 void atract(object *a, object *b) {
-    dx = fabs(a->x - b->x);
+    double dx = fabs(a->x - b->x);
 
-    dy = fabs(a->y - b->y);
+    double dy = fabs(a->y - b->y);
 
-    d = sqrt(dx * dx + dy * dy);
+    double d = sqrt(dx * dx + dy * dy);
     
-    F = G * ((a->mass * b->mass) / d * d);
+    if (d <= 0) {
+        d = 1;
+    }
 
-    F *= pow(10, 3);
+    double F = (G * a->mass * b->mass) / (d * d);
+
+    F *= pow(10, 7);
 
     SDL_Log("F: %.10f, dx: %f, dy: %f, d: %f", F, dx, dy, d);
+
+    b->spx += (F * dx / d) / b->mass;
+    b->spy += (F * dy / d) / b->mass;
+
+    b->y += b->spy;
+    b->x += b->spx;
 }
 
 // Está função inicia toda vez que o programa inicia
@@ -70,17 +78,11 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
 SDL_AppResult SDL_AppIterate(void *appstate) {
     atract(&a, &b);
 
-    b.spy = F;
-    b.spx = F;
-
-    b.y -= b.spy;
-    b.x -= b.spx;
-
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, SDL_ALPHA_OPAQUE);
     SDL_RenderClear(renderer);
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
     
-    draw_circle(renderer, (float)a.x, (float)a.y, 10);
+    draw_circle(renderer, (float)a.x, (float)a.y, 15);
 
     draw_circle(renderer, (float)b.x, (float)b.y, 10);
 
