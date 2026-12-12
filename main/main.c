@@ -16,35 +16,39 @@ static SDL_Window* window = NULL;
 static SDL_Renderer* renderer = NULL;
 
 object a = {
-    320, 240, 1000, 0, 0, 
+    320, 240, 1000, 0, 0, 0, 0
 };
 
 object b = {
-    480, 340, 250, 0, 0,
+    480, 340, 250, 0, 0, 0, 0
 };
 
 void atract(object *a, object *b) {
     double dx = fabs(a->x - b->x);
 
     double dy = fabs(a->y - b->y);
-
-    double d = sqrt(dx * dx + dy * dy);
     
-    if (d <= 0) {
-        d = 1;
+    if (dx == 0) {
+        dx = 1;
     }
 
-    double F = (G * a->mass * b->mass) / (d * d);
+    if (dy == 0) {
+        dy = 1;
+    }
+    
+    double Fx = (G * a->mass * b->mass) / (dx * dx);
+    double Fy = (G * a->mass * b->mass) / (dy * dy);
 
-    F *= pow(10, 7);
+    SDL_Log("Fx: %.10f, Fy: %f, dy: %f, dx: %f", Fx, Fy, dy, dx);
 
-    SDL_Log("F: %.10f, dx: %f, dy: %f, d: %f", F, dx, dy, d);
+    b->acy = Fy / b->mass;
+    b->acx = Fx / b->mass;
 
-    b->spx += (F * dx / d) / b->mass;
-    b->spy += (F * dy / d) / b->mass;
+    b->spy += b->acy;
+    b->spx += b->acx;    
 
-    b->y += b->spy;
-    b->x += b->spx;
+    b->y -= b->spy;
+    b->x -= b->spx;
 }
 
 // Está função inicia toda vez que o programa inicia

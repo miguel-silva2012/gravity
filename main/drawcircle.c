@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include <SDL3/SDL.h>
 
 void draw_circle(SDL_Renderer* renderer, float xc, float yc, int r) {
