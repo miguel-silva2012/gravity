@@ -1,0 +1,1 @@
+/usr/bin/cc -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/gravity.dir/main.c.o -o gravity  -Wl,-rpath,/usr/local/lib /usr/local/lib/libSDL3.0.dylib -lm

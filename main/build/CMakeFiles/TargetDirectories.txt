@@ -1,0 +1,3 @@
+/Users/miguel/Documents/GitHub/gravity/main/build/CMakeFiles/gravity.dir
+/Users/miguel/Documents/GitHub/gravity/main/build/CMakeFiles/edit_cache.dir
+/Users/miguel/Documents/GitHub/gravity/main/build/CMakeFiles/rebuild_cache.dir
