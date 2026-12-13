@@ -20,13 +20,13 @@ object a = {
 };
 
 object b = {
-    480, 340, 250, 0, 0, 0, 0
+    320, 340, 250, 0, 0, 0, 0
 };
 
 void atract(object *a, object *b) {
-    double dx = fabs(a->x - b->x);
+    double dx = a->x - b->x;
 
-    double dy = fabs(a->y - b->y);
+    double dy = a->y - b->y;
     
     if (dx == 0) {
         dx = 1;
@@ -35,9 +35,12 @@ void atract(object *a, object *b) {
     if (dy == 0) {
         dy = 1;
     }
-    
+
     double Fx = (G * a->mass * b->mass) / (dx * dx);
     double Fy = (G * a->mass * b->mass) / (dy * dy);
+
+    Fx *= pow(10, 2);
+    Fy *= pow(10, 2);
 
     SDL_Log("Fx: %.10f, Fy: %f, dy: %f, dx: %f", Fx, Fy, dy, dx);
 
